@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8fc">
+  <meta name="description" content="画语图鉴是一本中英双语绘图提示词图鉴。通过示例图浏览人物、道具、画风、材质、天气、镜头、色彩和场景等词条。">
+  <title>画语图鉴 · 绘图提示词图鉴</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="top-menu icon-button" id="menu-button" aria-label="展开分类" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+    <button class="brand" data-category="all" aria-label="画语图鉴，返回全部提示词">
+      <span class="brand-logo" data-icon="brand"></span>
+      <span><strong>画语图鉴</strong><small>Prompt Atlas</small></span>
+    </button>
+    <button class="header-favorites" data-category="favorites"><span data-icon="heart"></span> 我的收藏 <span id="header-count">0</span></button>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="分类导航">
+      <div class="side-heading">分类浏览</div>
+      <nav id="category-nav" aria-label="提示词分类"></nav>
+      <div class="side-divider"></div>
+      <nav id="collection-nav" aria-label="收藏"></nav>
+    </aside>
+    <button class="scrim" id="scrim" aria-label="关闭分类" hidden></button>
+    <main id="main">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <h1 id="hero-title">给脑海里的画面<br>找到合适的词<span>。</span></h1>
+          <p>从人物表情到镜头构图，看图找到你想用的提示词。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img class="hero-image hero-image-left" src="assets/thumbs/wide.webp" alt="">
+          <img class="hero-image hero-image-right" src="assets/thumbs/neon.webp" alt="">
+          <img class="hero-image hero-image-center" src="assets/thumbs/cel.webp" alt="">
+          <span class="hero-spark hero-spark-top" data-icon="spark"></span>
+          <span class="hero-spark hero-spark-bottom" data-icon="spark"></span>
+        </div>
+      </section>
+      <section class="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-top">
+          <div><h2 id="gallery-title" tabindex="-1">全部提示词</h2><p id="results-count" aria-live="polite"></p></div>
+          <form class="search" id="search-form" role="search">
+            <span data-icon="search"></span>
+            <input id="search" type="search" autocomplete="off" placeholder="搜索中英文提示词" aria-label="搜索中英文提示词">
+            <button type="button" id="clear-search" class="icon-button" data-icon="x" aria-label="清空搜索" hidden></button>
+            <kbd id="search-shortcut" aria-hidden="true">/</kbd>
+          </form>
+        </div>
+        <div id="subcategories" class="subcategories" hidden></div>
+        <div id="cards" class="cards"></div>
+        <div class="empty" id="empty" hidden></div>
+        <nav id="pagination" class="pagination" aria-label="词条分页" hidden>
+          <button class="chip" id="previous-page" type="button">上一页</button>
+          <div class="pagination-position">
+            <select id="page-select" aria-label="跳到指定页"></select>
+            <span id="page-count"></span>
+          </div>
+          <button class="chip" id="next-page" type="button">下一页</button>
+        </nav>
+      </section>
+    </main>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title"></dialog>
+  <input type="file" id="image-input" accept="image/*" hidden>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
